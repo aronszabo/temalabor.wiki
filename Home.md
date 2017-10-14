@@ -12,5 +12,6 @@ A legtöbb teszt felépítése a következő: vagy egy JSON Stringet ad át a k�
 ### Escape teszt
 A JSONStringerTest tesztben nem találtam olyan tesztmetódust, ami a külöleges karakterek megfelelő escape-elését teszteli. A legelső teszt, amit írtam, egy key-value JSON objektumot hoz létre, amiben a kulcsok és értékek különleges karaktereket tartalmaznak. Az eredmény JSON stringet összehasonlítja az előre megadott, elvárt kimenettel.
 ### Stack overflow teszt
+Ezt a tesztet annak kipróbálására írtam, hogy hogyan viselkedik a könyvtár egy saját magába ágyazott objektum hatására. Sajnos erre az esetre a könyvtár nem lett felkészítve, Stack Overflow Exception-nel elszáll a program. A tesztben végül használtam a @Test(expected = StackOverflowError.class) annotation-t, habár úgy gondolom, hogy ezt az esetet a könyvtárnak tudnia kellene kezelni.
 ## Code Coverage
 A tesztek a forráskód sorainak 90%-át tesztelteték, volt néhány függvény is, ami nem lett tesztelve, de ezek a működés szempontjából nem kritikus függvények voltak. Néhány else és catch ág ugyancsak nem lett kitesztelve.
