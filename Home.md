@@ -17,3 +17,7 @@ Ezt a tesztet annak kipróbálására írtam, hogy hogyan viselkedik a könyvtá
 A tesztek a forráskód sorainak 90%-át tesztelteték, volt néhány függvény is, ami nem lett tesztelve, de ezek a működés szempontjából nem kritikus függvények voltak. Néhány else és catch ág ugyancsak nem lett kitesztelve.
 Néhány osztály lefedettsége meglepően kicsi lett (akár 60% körüli), ennek oka, hogy sok függvény overload-olva volt, és ezek is beleszámítottak a függvények, illetve sorok számlálásába. Természetesen a tesztek nem próbálták ki a függvényparaméterek összes lehetséges kombinációját, ezért a lefedettség alacsony lett. Véleményem szerint nem szükséges a teszteket kibővíteni emiatt, hiszen a legtöbb függvény overload csak a paraméterek alap értékét határozza meg.
 # 3. hét (Mock)
+## Mock
+A külső függőségek elfedésére a Mockito könyvtárat használtam. A JSON könyvtárhoz mellékelt tesztek közül nem találtam olyat, ami külső függőségeket használt volna. Ezért saját teszteket írtam, ami külső függőségeket használ, amit aztán mock-olni lehet.
+### Date time
+Ez a teszt egy dátumot tárol el JSON-ban, az új Date objektum létrehozáskor a jelenlegi dátumot és időt tárolja el. Így a teszt nem lesz determinisztikus, szükséges az osztályt egy mocsk osztállyal helyettesíteni. A mock Date osztály toString függvénye egy előre meghatározott időt ad vissza, így az eredmény is egyszerűen ellenőrizhető.
