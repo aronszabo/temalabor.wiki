@@ -21,3 +21,5 @@ Néhány osztály lefedettsége meglepően kicsi lett (akár 60% körüli), enne
 A külső függőségek elfedésére a Mockito könyvtárat használtam. A JSON könyvtárhoz mellékelt tesztek közül nem találtam olyat, ami külső függőségeket használt volna. Ezért saját teszteket írtam, ami külső függőségeket használ, amit aztán mock-olni lehet.
 ### Date time
 Ez a teszt egy dátumot tárol el JSON-ban, az új Date objektum létrehozáskor a jelenlegi dátumot és időt tárolja el. Így a teszt nem lesz determinisztikus, szükséges az osztályt egy mocsk osztállyal helyettesíteni. A mock Date osztály toString függvénye egy előre meghatározott időt ad vissza, így az eredmény is egyszerűen ellenőrizhető.
+### URL
+Ezt a tesztet először úgy írtam meg, hogy egy webes REST erőforrásból egy idézetet tölt le (és értelmezi a JSON könyvtár segítségével. Az interneten utánakeresve úgy találtam, hogy az URL osztályt viszonylag nehéz mock-olni, így inkább a BufferedReader-t valósítottam meg mock osztály segítségével. Nem tetszik ez a megoldás, mert sok helyen ki kellett kommenteznem, és nem volt szükség sem az URL, sem az InputStream osztályokra.
