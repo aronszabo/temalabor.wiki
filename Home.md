@@ -38,3 +38,5 @@ Alapvetően kétfajta tesztet sikerült felismernem: az egyik egy exception kiv�
 A másik fajta teszt létrehoz 5-6 objektumot, amit aztán keresztben összehasonlít egymással. Itt nem egészen értettem a mélyebb jelentésréteget, nem láttam, mi alapján kellene egyezniük ezeknek az objektumoknak.
 ## Konklúzió
 Szerintem az automatikus tesztek annyira nem hatékonyak, mint a kézzel írtak, mivel a tesztekbe egyébként is bekerülhetnek generálás során a kódban elkövetett hibák, így általában 100%os sikert kapunk a tesztelés során. Bizonyára vannak hibák, amiket ki lehet szűrni ezekkel is, de szerintem semmiképpen nem tudják egészen helyettesíteni a kézzel írt teszteket.
+# 6-7. hét (Paraméterezés)
+## ez majd lesz
