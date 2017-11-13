@@ -39,4 +39,6 @@ A másik fajta teszt létrehoz 5-6 objektumot, amit aztán keresztben összehaso
 ## Konklúzió
 Szerintem az automatikus tesztek annyira nem hatékonyak, mint a kézzel írtak, mivel a tesztekbe egyébként is bekerülhetnek generálás során a kódban elkövetett hibák, így általában 100%os sikert kapunk a tesztelés során. Bizonyára vannak hibák, amiket ki lehet szűrni ezekkel is, de szerintem semmiképpen nem tudják egészen helyettesíteni a kézzel írt teszteket.
 # 6-7. hét (Paraméterezés)
-## ez majd lesz
+## Tesztek generálása csak egy osztályra
+Mivel eddig az IntelliJ evosuite pluginját használtam, ami nem teszi lehetővé egyes osztályok külön tesztgenerálását, sőt néhány kivételével beállítások és paraméterek megadását sem, kénytelen voltam az evosuite-ot  a konzolból futtatni. Hosszas próbálkozás után a következő paranccsal sikerült a JSONWriter osztály tesztjeit generálni: `java  -jar  /Users/aronszabo/Documents/evosuite-1.0.5.jar  -class org.json.JSONWriter -projectCP .`.
+Fontos, hogy a parancsot az `out/production/json-test` mappából kell kiadni, ami a lefordított class fileokat tartalmazza.
