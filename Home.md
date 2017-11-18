@@ -42,3 +42,6 @@ Szerintem az automatikus tesztek annyira nem hatékonyak, mint a kézzel írtak,
 ## Tesztek generálása csak egy osztályra
 Mivel eddig az IntelliJ evosuite pluginját használtam, ami nem teszi lehetővé egyes osztályok külön tesztgenerálását, sőt néhány kivételével beállítások és paraméterek megadását sem, kénytelen voltam az evosuite-ot  a konzolból futtatni. Hosszas próbálkozás után a következő paranccsal sikerült a JSONWriter osztály tesztjeit generálni: `java  -jar  /Users/aronszabo/Documents/evosuite-1.0.5.jar  -class org.json.JSONWriter -projectCP .`.
 Fontos, hogy a parancsot az `out/production/json-test` mappából kell kiadni, ami a lefordított class fileokat tartalmazza. Ezt az utasítást lehet a legkülönfélébb paraméterekkel felruházni, a következő formában: `-Dparaméter=érték`. A paraméterek hatását a default beállításokkal hasonlítomössze.
+## Minimize paraméter
+### Teszt minimalizálása
+Mivel minden lehetőség megvizsgálása nagyon sok időt venne igénybe, az evosuite random generátor segítségével generál teszteket. A random tesztek során sok redundancia is keletkezik a kódban
