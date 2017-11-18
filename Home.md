@@ -48,11 +48,19 @@ Mivel minden lehetőség megvizsgálása nagyon sok időt venne igénybe, az evo
 ### Kimenet összehasonlítása
 Az evosuite első futtatásakor kivettem a minimize paramétert. A generált kódban ilyen sorok keletkeztek:  
 `assertSame(jSONWriter0, jSONWriter2);  
+
 assertSame(jSONWriter0, jSONWriter3);  
+
 assertSame(jSONWriter0, jSONWriter1);  
+
 assertSame(jSONWriter1, jSONWriter0);  
+
 assertSame(jSONWriter1, jSONWriter3);  
+
 assertSame(jSONWriter1, jSONWriter2);  
+
 assertSame(jSONWriter3, jSONWriter1);  
+
 assertSame(jSONWriter3, jSONWriter0);  
+
 assertSame(jSONWriter3, jSONWriter2);`
