@@ -47,20 +47,13 @@ Fontos, hogy a parancsot az `out/production/json-test` mappából kell kiadni, a
 Mivel minden lehetőség megvizsgálása nagyon sok időt venne igénybe, az evosuite random generátor segítségével generál teszteket. A random tesztek során sok redundancia is keletkezik a kódban, ezért szükség van a redundáns részek kiszűrésére, és a minimalizálás pontosan ezt teszi. Az evosuite forráskódjában (TestSuiteMinimizer.java) látszik, hogy a kódlefedettség függvényében választja ki az algoritmus a teszt részeket (TestChromosome).
 ### Kimenet összehasonlítása
 Az evosuite első futtatásakor kivettem a minimize paramétert. A generált kódban ilyen sorok keletkeztek:  
-`assertSame(jSONWriter0, jSONWriter2);  
-
-assertSame(jSONWriter0, jSONWriter3);  
-
-assertSame(jSONWriter0, jSONWriter1);  
-
-assertSame(jSONWriter1, jSONWriter0);  
-
-assertSame(jSONWriter1, jSONWriter3);  
-
-assertSame(jSONWriter1, jSONWriter2);  
-
-assertSame(jSONWriter3, jSONWriter1);  
-
-assertSame(jSONWriter3, jSONWriter0);  
-
-assertSame(jSONWriter3, jSONWriter2);`
+      assertSame(jSONWriter0, jSONWriter2);  
+      assertSame(jSONWriter0, jSONWriter2);
+      assertSame(jSONWriter0, jSONWriter3);
+      assertSame(jSONWriter0, jSONWriter1);
+      assertSame(jSONWriter1, jSONWriter0);
+      assertSame(jSONWriter1, jSONWriter3);
+      assertSame(jSONWriter1, jSONWriter2);
+      assertSame(jSONWriter3, jSONWriter1);
+      assertSame(jSONWriter3, jSONWriter0);
+      assertSame(jSONWriter3, jSONWriter2);
