@@ -38,16 +38,19 @@ Alapvetően kétfajta tesztet sikerült felismernem: az egyik egy exception kiv�
 A másik fajta teszt létrehoz 5-6 objektumot, amit aztán keresztben összehasonlít egymással. Itt nem egészen értettem a mélyebb jelentésréteget, nem láttam, mi alapján kellene egyezniük ezeknek az objektumoknak.
 ## Konklúzió
 Szerintem az automatikus tesztek annyira nem hatékonyak, mint a kézzel írtak, mivel a tesztekbe egyébként is bekerülhetnek generálás során a kódban elkövetett hibák, így általában 100%os sikert kapunk a tesztelés során. Bizonyára vannak hibák, amiket ki lehet szűrni ezekkel is, de szerintem semmiképpen nem tudják egészen helyettesíteni a kézzel írt teszteket.
-# 6-7. hét (Paraméterezés)
+# 6-7-8. hét (Paraméterezés)
 ## Tesztek generálása csak egy osztályra
 Mivel eddig az IntelliJ evosuite pluginját használtam, ami nem teszi lehetővé egyes osztályok külön tesztgenerálását, sőt néhány kivételével beállítások és paraméterek megadását sem, kénytelen voltam az evosuite-ot  a konzolból futtatni. Hosszas próbálkozás után a következő paranccsal sikerült a JSONWriter osztály tesztjeit generálni: `java  -jar  /Users/aronszabo/Documents/evosuite-1.0.5.jar  -class org.json.JSONWriter -projectCP .`.
 Fontos, hogy a parancsot az `out/production/json-test` mappából kell kiadni, ami a lefordított class fileokat tartalmazza. Ezt az utasítást lehet a legkülönfélébb paraméterekkel felruházni, a következő formában: `-Dparaméter=érték`. A paraméterek hatását a default beállításokkal hasonlítomössze.
 ## Minimize paraméter
 ### Teszt minimalizálása
 Mivel minden lehetőség megvizsgálása nagyon sok időt venne igénybe, az evosuite random generátor segítségével generál teszteket. A random tesztek során sok redundancia is keletkezik a kódban, ezért szükség van a redundáns részek kiszűrésére, és a minimalizálás pontosan ezt teszi. Az evosuite forráskódjában (TestSuiteMinimizer.java) látszik, hogy a kódlefedettség függvényében választja ki az algoritmus a teszt függvényeket (TestChromosome).
+### Kimenet
+A minimize kikapcsolásakor a kimenet hasonló volt az előzőhöz, a tesztek száma ugyanannyi. Viszont néhol észrevehető, hogy egy-egy teszt függvény kevesebb vizsgálatot végez, a felesleges tesztelések, assertek és hibavizsgálatok ki lettek válogatva a hasznos kód közül.
 ## Strategy paraméter
+A strategy paraméter az assert módját választja ki. Az evosuite alapesetben próbálja minimalizálni az összehasonlításokat, de ennek módja megváltoztatható, akár ki is kapcsolható. Lehetséges értékei: ONEBRANCH, EVOSUITE, RANDOM, RANDOM_FIXED, ENTBUG, REGRESSION, MOSUITE, DSE
 ### Strategy all
-Az evosuite első futtatásakor kivettem a minimize paramétert. A generált kódban ilyen sorok keletkeztek:  
+A strategy paraméternek az 'all' értéket adtam, ilyenkor az evosuite az összes generált assertet meghagyja a kódban.
 
       assertSame(jSONWriter0, jSONWriter2);  
       assertSame(jSONWriter0, jSONWriter2);
@@ -60,4 +63,4 @@ Az evosuite első futtatásakor kivettem a minimize paramétert. A generált kó
       assertSame(jSONWriter3, jSONWriter0);
       assertSame(jSONWriter3, jSONWriter2);
 
-Eze
+Látható, hogy bennmaradtak a kódban ugyanazt jelentő sorok, sőt, előfordult karakterre megegyező sor is ugyanazon függvényben. 
