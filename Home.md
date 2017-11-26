@@ -47,6 +47,23 @@ Fontos, hogy a parancsot az `out/production/json-test` mappából kell kiadni, a
 Mivel minden lehetőség megvizsgálása nagyon sok időt venne igénybe, az evosuite random generátor segítségével generál teszteket. A random tesztek során sok redundancia is keletkezik a kódban, ezért szükség van a redundáns részek kiszűrésére, és a minimalizálás pontosan ezt teszi. Az evosuite forráskódjában (TestSuiteMinimizer.java) látszik, hogy a kódlefedettség függvényében választja ki az algoritmus a teszt függvényeket (TestChromosome).
 ### Kimenet
 A minimize kikapcsolásakor a kimenet hasonló volt az előzőhöz, a tesztek száma ugyanannyi. Viszont néhol észrevehető, hogy egy-egy teszt függvény kevesebb vizsgálatot végez, a felesleges tesztelések, assertek és hibavizsgálatok ki lettek válogatva a hasznos kód közül.
+### Idő
+A JSONWriter tesztjeinek generálása default paraméterezéssel 1 perc 15 másodpercet vett igénybe, ebből a tesztek keresése 61 másodperc volt. A minimize letiltásával az összes idő 1 perc 13 másodperc volt. Ez az összes időhöz képest elhanyagolható különbség, ezért megpróbáltam a tesztgenerálást egy komplexebb osztályhoz.  
+### Komplexebb tesztek és minimize
+Másodjára a JSONObject osztállyal próbálkoztam. Az egész procedúra itt 2 perc 35 másodpercet vett igénybe, amiből 64 másodperc volt a keresés. A konzol kimenetből viszont látszik, hogy az evosuite megpróbálkozott az assert-ek minimalizálásával, annak ellenére, hogy a minimize paramétert letiltottam.
+
+      [MASTER] 16:24:25.307 [logback-1] WARN  SimpleMutationAssertionGenerator - Assertion minimization is taking too long (0.79605% of time used, but only 15/136 tests minimized), falling back to using all assertions
+
+Minimize paraméterre ugyanez a tesztgenerálás 4 perc 10 másodpercig futott, és többször túlfutott a megengedett időn. Ilyenkor az evosuite az adott lépést visszagörgette, és folytatta a következő lépéssel.
+
+      [MASTER] 16:30:20.183 [logback-1] WARN  TimeController - Phase SEARCH lasted too long, 7 seconds more than allowed.
+      [MASTER] 16:31:26.292 [logback-1] WARN  TestSuiteMinimizer - Minimization timeout. Roll back to original test suite
+      [MASTER] 16:32:19.211 [logback-1] WARN  SimpleMutationAssertionGenerator - Assertion minimization is taking too long (0.8577333333333333% of time used, but only 8/151 tests minimized), falling back to using all assertions
+
+Ez az időtúllépés úgy tűnik, leginkább véletlenszerűen fordul elő, mivel másodjára már túllépés nélkül futott a generálás.  
+Hogy a különbségek észrevehetők legyenek, a tesztkeresésnek sok időt hagytam: `-Dsearch_budget=300`. Az evosuite 7:56 ideig futott. Az előbbi generálás 70%-ához képest a lefedettség 77%-ra változott, ami az időbeli különbséghez képest annyira nem jelentős javulás. Ezt a tesztet veszem a későbbiekben összehasonlítási alapnak. Következőnek megpróbáltam minden műveletnek elegendő időt hagyni: `-Dsearch_budget=300 -Dminimization_timeout=180`. Az evosuite ezúttal több, mint 10 percig futott, amiből 5 perc 12 másodperc volt a keresés. A minimalizáció következtében viszont a teszt osztály mérete 403 kilobyte-ról 156 kilobyte-ra változott.  
+Megnéztem, hogy ez a méret mekkora, hogyha egyáltalán nincs minimalizáció: ` -Dsearch_budget=300 -Dminimize=false` (6:50). Az assert minimalizáció nem tudott végig lefutni ezúttal, valószínűleg a nagyméretű kód miatt. 466 kilobyte lett a teszt osztály mérete, a default paraméterezéshez képest nincs olyan nagy (nagyságrendbeli) változás.
+
 ## Strategy paraméter
 A strategy paraméter az assert módját választja ki. Az evosuite alapesetben próbálja minimalizálni az összehasonlításokat, de ennek módja megváltoztatható, akár ki is kapcsolható. Lehetséges értékei: ONEBRANCH, EVOSUITE, RANDOM, RANDOM_FIXED, ENTBUG, REGRESSION, MOSUITE, DSE
 ### Strategy all
@@ -64,3 +81,4 @@ A strategy paraméternek az 'all' értéket adtam, ilyenkor az evosuite az össz
       assertSame(jSONWriter3, jSONWriter2);
 
 Látható, hogy bennmaradtak a kódban ugyanazt jelentő sorok, sőt, előfordult karakterre megegyező sor is ugyanazon függvényben. 
+## Criterion paraméter
