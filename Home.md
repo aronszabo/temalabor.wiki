@@ -54,7 +54,7 @@ Másodjára a JSONObject osztállyal próbálkoztam. Az egész procedúra itt 2 
 
       [MASTER] 16:24:25.307 [logback-1] WARN  SimpleMutationAssertionGenerator - Assertion minimization is taking too long (0.79605% of time used, but only 15/136 tests minimized), falling back to using all assertions
 
-Minimize paraméterre ugyanez a tesztgenerálás 4 perc 10 másodpercig futott, és többször túlfutott a megengedett időn. Ilyenkor az evosuite az adott lépést visszagörgette, és folytatta a következő lépéssel.
+Minimize paraméterre ugyanez a tesztgenerálás 4 perc 10 másodpercig futott, és többször túlfutott a megengedett időn. Ilyenkor az evosuite az adott lépést visszagörgette, és folytatta a következő lépéssel. Az lenne ez esetben előnyösebb, ha a kiszámolt lépéseket ilyenkor meg lehetne tartani, és az evosuite forráskódjában találtam is egy olyan kommentet, ami szerint tervben van egy ilyen feature.
 
       [MASTER] 16:30:20.183 [logback-1] WARN  TimeController - Phase SEARCH lasted too long, 7 seconds more than allowed.
       [MASTER] 16:31:26.292 [logback-1] WARN  TestSuiteMinimizer - Minimization timeout. Roll back to original test suite
@@ -73,10 +73,10 @@ _NM_ például tartalmaz egy ilyen részletet:
       assertNotNull(integer0);  
 
 A tesztek rövidebbek lettek _M_-ban, illetve valamelyest átláthatóbbak is, viszont több van belőlük. Úgy tűnik, a minimalizálás hajlamos szétbontani a teszteket több önálló részre, valószínűleg az egymástól független részek mentén.
-## Strategy paraméter
-A strategy paraméter az assert módját választja ki. Az evosuite alapesetben próbálja minimalizálni az összehasonlításokat, de ennek módja megváltoztatható, akár ki is kapcsolható. Lehetséges értékei: ONEBRANCH, EVOSUITE, RANDOM, RANDOM_FIXED, ENTBUG, REGRESSION, MOSUITE, DSE
-### Strategy all
-A strategy paraméternek az 'all' értéket adtam, ilyenkor az evosuite az összes generált assertet meghagyja a kódban.
+## Assertion Strategy paraméter
+A assertion_strategy paraméter az assert módját választja ki. Az evosuite alapesetben próbálja minimalizálni az összehasonlításokat, de ennek módja megváltoztatható, akár ki is kapcsolható. Lehetséges értékei: ALL, MUTATION, UNIT
+### JSONWriter tesztek
+Elsőként a JSONWriter osztályra generáltam teszteket. A assertion_strategy paraméternek az 'all' értéket adtam, ilyenkor az evosuite az összes generált assertet meghagyja a kódban.
 
       assertSame(jSONWriter0, jSONWriter2);  
       assertSame(jSONWriter0, jSONWriter2);
@@ -90,4 +90,7 @@ A strategy paraméternek az 'all' értéket adtam, ilyenkor az evosuite az össz
       assertSame(jSONWriter3, jSONWriter2);
 
 Látható, hogy bennmaradtak a kódban ugyanazt jelentő sorok, sőt, előfordult karakterre megegyező sor is ugyanazon függvényben. 
+### JSONObject tesztek
+Másodjára a JSONObject osztályt próbáltam, mert mint kiderült, erre az osztályra sokkal szemléletesebb tesztek jönnek létre. Paraméterként végigpróbáltam mindhárom assertion_strategy opciót, valamint a `-Dsearch_budget=80 -Dminimization_timeout=180` argumentumokat, hátha csak a lényegi részek maradnak a tesztek kódjában.
+#### Mutation testing
 ## Criterion paraméter
