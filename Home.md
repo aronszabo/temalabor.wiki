@@ -45,7 +45,7 @@ Fontos, hogy a parancsot az `out/production/json-test` mappából kell kiadni, a
 ## Minimize paraméter
 ### Teszt minimalizálása
 Mivel minden lehetőség megvizsgálása nagyon sok időt venne igénybe, az evosuite random generátor segítségével generál teszteket. A random tesztek során sok redundancia is keletkezik a kódban, ezért szükség van a redundáns részek kiszűrésére, és a minimalizálás pontosan ezt teszi. Az evosuite forráskódjában (TestSuiteMinimizer.java) látszik, hogy a kódlefedettség függvényében választja ki az algoritmus a teszt függvényeket (TestChromosome).
-### Kimenet
+### JSONWriter Kimenet
 A minimize kikapcsolásakor a kimenet hasonló volt az előzőhöz, a tesztek száma ugyanannyi. Viszont néhol észrevehető, hogy egy-egy teszt függvény kevesebb vizsgálatot végez, a felesleges tesztelések, assertek és hibavizsgálatok ki lettek válogatva a hasznos kód közül.
 ### Idő
 A JSONWriter tesztjeinek generálása default paraméterezéssel 1 perc 15 másodpercet vett igénybe, ebből a tesztek keresése 61 másodperc volt. A minimize letiltásával az összes idő 1 perc 13 másodperc volt. Ez az összes időhöz képest elhanyagolható különbség, ezért megpróbáltam a tesztgenerálást egy komplexebb osztályhoz.  
@@ -63,7 +63,16 @@ Minimize paraméterre ugyanez a tesztgenerálás 4 perc 10 másodpercig futott, 
 Ez az időtúllépés úgy tűnik, leginkább véletlenszerűen fordul elő, mivel másodjára már túllépés nélkül futott a generálás.  
 Hogy a különbségek észrevehetők legyenek, a tesztkeresésnek sok időt hagytam: `-Dsearch_budget=300`. Az evosuite 7:56 ideig futott. Az előbbi generálás 70%-ához képest a lefedettség 77%-ra változott, ami az időbeli különbséghez képest annyira nem jelentős javulás. Ezt a tesztet veszem a későbbiekben összehasonlítási alapnak. Következőnek megpróbáltam minden műveletnek elegendő időt hagyni: `-Dsearch_budget=300 -Dminimization_timeout=180`. Az evosuite ezúttal több, mint 10 percig futott, amiből 5 perc 12 másodperc volt a keresés. A minimalizáció következtében viszont a teszt osztály mérete 403 kilobyte-ról 156 kilobyte-ra változott.  
 Megnéztem, hogy ez a méret mekkora, hogyha egyáltalán nincs minimalizáció: ` -Dsearch_budget=300 -Dminimize=false` (6:50). Az assert minimalizáció nem tudott végig lefutni ezúttal, valószínűleg a nagyméretű kód miatt. 466 kilobyte lett a teszt osztály mérete, a default paraméterezéshez képest nincs olyan nagy (nagyságrendbeli) változás.
+### JSONObject kimenet
+Ebben a részben a nem minimalizált tesztet (_NM_), valamint azt a tesztet hasonlíttam össze, amin 3 perc minimalizálást engedtem meg (_M_).  
+Az első szembeötlő különbség az, hogy a _NM_ változat másfélszer annyi importált osztályt tartalmaz. Ennek magyarázata az lehet, hogy a JSONObject bizonyos fügvényeinek többféle osztályt paraméterül adva ugyanaz a kódrészlet fut le, és a teszt kódlefedettsége nem növekszik. A _M_ tesztosztályban a függvényekből a felesleges assert-ek eltűntek, illetve azon részek is, amik irrelevánsak az osztály szempontjából.  
+_NM_ például tartalmaz egy ilyen részletet:
 
+      Integer integer0 = new Integer((-3842));
+      assertEquals((-3842), (int)integer0);
+      assertNotNull(integer0);  
+
+A tesztek rövidebbek lettek _M_-ban, illetve valamelyest átláthatóbbak is, viszont több van belőlük. Úgy tűnik, a minimalizálás hajlamos szétbontani a teszteket több önálló részre, valószínűleg az egymástól független részek mentén.
 ## Strategy paraméter
 A strategy paraméter az assert módját választja ki. Az evosuite alapesetben próbálja minimalizálni az összehasonlításokat, de ennek módja megváltoztatható, akár ki is kapcsolható. Lehetséges értékei: ONEBRANCH, EVOSUITE, RANDOM, RANDOM_FIXED, ENTBUG, REGRESSION, MOSUITE, DSE
 ### Strategy all
