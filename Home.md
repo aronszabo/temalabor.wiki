@@ -111,5 +111,7 @@ Ezen a példán az is látszik, hogy a hosszas minimalizálás ellenére maradt 
 Ez a paraméter vegyíti az előző két stratégia tesztjeit. A generált forráskód mérete ugyanolyan nagyságrendű, mint az előző kettőé, a két stratégia nagyjából felesben van jelen. A hosszúra állított minimalizálás megszüntette az egyező sorokat, tehát nem emiatt maradnak egyező értelmű assertek, a lefedettség nem indokolja. 
 ## Criterion paraméter
 A tesztek lefedettségének ellenőrzése több szempont alapján történik. Ezzel a paraméterrel beállítható, hogy milyen szempontok legyenek figyelembe véve. Alapesetben az evosuite minden szempont lehető legjobb kielégítésére törekszik.
+## A tesztek összehasonlításáról
+Az egyes paraméterek változtatásakor a teljes tesztgenerálás újból elkezdődött, ismét eltérő random keresés alapján. Így ugyanannak a paraméterezésnek a használatakor is egészen eltérő tesztek keletkeztek. Mivel nem tudtam beállítani, hogy a tesztgenerálás egyes fázisainak eredményei megmaradjanak, ezért igyekeztem a szembetűnő változásokat érzékeltetni, illetve az utolsó néhány tesztnél a random_seed egyező beállításával próbálkoztam.
 # Források
 * evosuite dokumentáció http://www.evosuite.org/documentation/
