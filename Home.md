@@ -110,7 +110,12 @@ Ezen a példán az is látszik, hogy a hosszas minimalizálás ellenére maradt 
 #### Strategy all
 Ez a paraméter vegyíti az előző két stratégia tesztjeit. A generált forráskód mérete ugyanolyan nagyságrendű, mint az előző kettőé, a két stratégia nagyjából felesben van jelen. A hosszúra állított minimalizálás megszüntette az egyező sorokat, tehát nem emiatt maradnak egyező értelmű assertek, a lefedettség nem indokolja. 
 ## Criterion paraméter
-A tesztek lefedettségének ellenőrzése több szempont alapján történik. Ezzel a paraméterrel beállítható, hogy milyen szempontok legyenek figyelembe véve. Alapesetben az evosuite minden szempont lehető legjobb kielégítésére törekszik.
+A tesztek lefedettségének ellenőrzése több szempont alapján történik. Ezzel a paraméterrel beállítható, hogy milyen szempontok legyenek figyelembe véve. Alapesetben az evosuite minden szempont lehető legjobb kielégítésére törekszik.  
+Azt hasonlítottam össze, hogy az egy szempont kimenete hogyan viszonyult az összes szempontéhoz.  
+### Output
+Ez a szempont viszonyult a legérdekesebbnek mind közül, mert a megszokott programkód lefedettség helyett egyedül a kimenet a mérvadó.  
+A kimenet egészen egyszerű tesztekből áll, és látszik rajta, hogy a tesztek mind egy sémára készültek. Nagyon sokszor szerepel ugyanaz a függvény, más-más paraméter típusokkal. 
+Az evosuite 54%-os lefedettséget jelzett, az viszont érdekes kérdés, hogy mi lehet a 100%, valószínűleg az output változó összes egyszerű + a projektben létező osztály típusok.
 ## A tesztek összehasonlításáról
 Az egyes paraméterek változtatásakor a teljes tesztgenerálás újból elkezdődött, ismét eltérő random keresés alapján. Így ugyanannak a paraméterezésnek a használatakor is egészen eltérő tesztek keletkeztek. Mivel nem tudtam beállítani, hogy a tesztgenerálás egyes fázisainak eredményei megmaradjanak, ezért igyekeztem a szembetűnő változásokat érzékeltetni, illetve az utolsó néhány tesztnél a random_seed egyező beállításával próbálkoztam.
 # Források
