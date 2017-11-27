@@ -76,7 +76,7 @@ A tesztek rövidebbek lettek _M_-ban, illetve valamelyest átláthatóbbak is, v
 ## Assertion Strategy paraméter
 A assertion_strategy paraméter az assert módját választja ki. Az evosuite alapesetben próbálja minimalizálni az összehasonlításokat, de ennek módja megváltoztatható, akár ki is kapcsolható. Lehetséges értékei: ALL, MUTATION, UNIT
 ### JSONWriter tesztek
-Elsőként a JSONWriter osztályra generáltam teszteket. A assertion_strategy paraméternek az 'all' értéket adtam, ilyenkor az evosuite az összes generált assertet meghagyja a kódban.
+Elsőként a JSONWriter osztályra generáltam teszteket. A assertion_strategy paraméternek az 'all' értéket adtam, ilyenkor az evosuite rengeteg assertet generál.
 
       assertSame(jSONWriter0, jSONWriter2);  
       assertSame(jSONWriter0, jSONWriter2);
@@ -89,8 +89,24 @@ Elsőként a JSONWriter osztályra generáltam teszteket. A assertion_strategy p
       assertSame(jSONWriter3, jSONWriter0);
       assertSame(jSONWriter3, jSONWriter2);
 
-Látható, hogy bennmaradtak a kódban ugyanazt jelentő sorok, sőt, előfordult karakterre megegyező sor is ugyanazon függvényben. 
+Látható, hogy bennmaradtak a kódban ugyanazt jelentő sorok, sőt, előfordult karakterre megegyező sor is ugyanazon függvényben. Ez valószínűleg ennek a paraméternek és a kevés minimalizálás együttes eredménye.
 ### JSONObject tesztek
-Másodjára a JSONObject osztályt próbáltam, mert mint kiderült, erre az osztályra sokkal szemléletesebb tesztek jönnek létre. Paraméterként végigpróbáltam mindhárom assertion_strategy opciót, valamint a `-Dsearch_budget=80 -Dminimization_timeout=180` argumentumokat, hátha csak a lényegi részek maradnak a tesztek kódjában.
+Másodjára a JSONObject osztályt próbáltam, mert mint kiderült, erre az osztályra sokkal szemléletesebb tesztek jönnek létre. Paraméterként végigpróbáltam mindhárom assertion_strategy opciót, valamint a `-Dsearch_budget=80 -Dminimization_timeout=180` argumentumokat, hogy csak a lényegi részek maradhassanak a tesztek kódjában.
 #### Mutation testing
+A teszteket mutációs stratégiával is lehet generálni. Ez azt jelenti, hogy a tesztgeneráló eszköz apró változtatásokat hajt végre, és a teszteknek az egyes változtatásokat észlelniük kell. A generált tesztekre jellemző, hogy az osztályon elvégzett egyes műveletek után ugyanazok az assert-ek szerepelnek. Ami furcsa, hogy ez olyan műveletekre is jellemző, amik elviekben getter típusú függvények, tehát az objektumnak nem szabad változnia. Talán a mutáció olyan változást hozott az osztályban, amik az objektum módosulását eredményezték.  
+A mutációval generált tesztek működése nehezen érthető, mivel az evosuite sajnos nem jelzi a generált tesztekben (még kommentben sem) azt a mutációt, amik a tesztet indokolják. Viszont szerintem hasznosabbak, mint a mutáció nélkül generált, elvárt érték alapú tesztek, mivel ilyenkor az osztály működését valamennyire ismerő tesztek jönnek létre, amikre talán hibát okozó bemenetet is képes találni a tesztgenerátor.
+#### Strategy unit
+Az unit strategy esetében a létrejött tesztek az osztály működését az elvárt kimeneteikkel vizsgálták. Ez azért lehet hasznos, mert általában átlátható, mi miért történik, és az objektum olyan viselkedései is megfigyelhetők vele, amire egyébként lehet, hogy nem feltétlenül számítottam.
+
+      JSONObject jSONObject0 = new JSONObject();
+      Set<String> set0 = jSONObject0.keySet();
+      assertNotNull(set0);
+      assertEquals(0, jSONObject0.length());
+      assertTrue(set0.isEmpty());
+      assertEquals(0, set0.size());
+
+Ebben a példában megfigyelhető, hogy milyen tulajdonságai vannak egy üres konstruktorú JSONObject objektumnak. Segítség a programozónak abban az esetben, ha más tulajdonságokat feltételez az osztályról, és emiatt hibákba ütközik. Habár lehet, hogy egy géppel generált hosszú tesztsorozat átpörgetése nem a leghatékonyabb módja ennek.  
+Ezen a példán az is látszik, hogy a hosszas minimalizálás ellenére maradt redundáns kód: az utolsó két sor jelentése egyezik a Set helyes működése esetén, és mivel a Set nem a tesztelt osztály, ez feltételezhető.
+#### Strategy all
+Ez a paraméter vegyíti az előző két stratégia tesztjeit. A generált forráskód mérete ugyanolyan nagyságrendű, mint az előző kettőé, a két stratégia nagyjából felesben van jelen. A hosszúra állított minimalizálás megszüntette az egyező sorokat, tehát nem emiatt maradnak egyező értelmű assertek, a lefedettség nem indokolja. 
 ## Criterion paraméter
